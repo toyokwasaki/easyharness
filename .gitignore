@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+target/
+dist/
+build/
+
+# 本地配置与密钥
+.env
+.env.*
+*.key
+*.pem
+secrets/
+.credentials/
+
+# 日志与临时文件
+*.log
+logs/
+tmp/
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
