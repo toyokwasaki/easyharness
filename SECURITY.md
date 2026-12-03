@@ -2,7 +2,7 @@
 
 ## 报告漏洞
 
-请勿公开提交安全漏洞。发送邮件至 [SECURITY_EMAIL]，或在 GitHub 使用私密安全公告（Security Advisory）。
+请勿公开提交安全漏洞。发送邮件至 navi1980.xyz@gmail.com，或在 GitHub 使用私密安全公告（Security Advisory）。
 
 请在报告中包含：影响版本、复现步骤、影响范围、是否已公开。
 

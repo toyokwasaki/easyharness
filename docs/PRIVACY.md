@@ -25,4 +25,4 @@
 
 ## 联系
 
-[CONTACT_EMAIL]
+navi1980.xyz@gmail.com

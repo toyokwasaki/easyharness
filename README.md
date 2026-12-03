@@ -61,7 +61,7 @@ Windows 客户端（Tauri / Electron）
 文档与站点中可能包含雨云（Rainyun）的推广链接。通过链接购买，作者可能获得佣金，不影响你的购买价格。详见 [docs/DISCLOSURE.md](docs/DISCLOSURE.md)。
 
 <!-- TODO: 拿到推广链接后，替换下面的占位地址 -->
-雨云推广链接（占位）：`https://www.rainyun.com/?ref=REPLACE_ME`
+雨云推广链接（含推广链接）：<https://www.rainyun.com/MESH_?s=github>
 
 ## 免责
 
