@@ -1,8 +1,8 @@
-# EasyHarness（暂定名）
+# EasyHarness · 轻松上云 Harness
 
-> 一个 Windows 客户端：把 DeepSeek Harness 装到你自己的云服务器上，连接本地文件和域名，任何设备打开浏览器就能继续用。
+> 轻松上云，随处可用。一个 Windows 客户端：把 DeepSeek Harness 装到你自己的云服务器上，连接本地文件和域名，任何设备打开浏览器就能继续用。
 
-**状态：v0 骨架，尚未发布可用版本。** 项目名可改，仓库 slug 暂定 `easyharness`。
+**状态：v0 骨架，尚未发布可用版本。**
 
 ## 它解决什么问题
 
@@ -59,6 +59,9 @@ Windows 客户端（Tauri / Electron）
 ## 推广披露
 
 文档与站点中可能包含雨云（Rainyun）的推广链接。通过链接购买，作者可能获得佣金，不影响你的购买价格。详见 [docs/DISCLOSURE.md](docs/DISCLOSURE.md)。
+
+<!-- TODO: 拿到推广链接后，替换下面的占位地址 -->
+雨云推广链接（占位）：`https://www.rainyun.com/?ref=REPLACE_ME`
 
 ## 免责
 
