@@ -10,6 +10,8 @@ build/
 # 本地配置与密钥
 .secrets/
 .gh-config/
+client/runtime/install.sh
+client/runtime/package-lock.json
 .env
 .env.*
 *.key

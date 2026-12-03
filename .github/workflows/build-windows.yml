@@ -23,8 +23,8 @@ jobs:
         shell: pwsh
         run: |
           cd client/runtime
-          npm init -y | Out-Null
-          npm install --omit=dev @deepseek-ai/dsh@0.2.2-rc.5
+          npm install --omit=dev
+          Copy-Item ../../bootstrap/install.sh ./install.sh
           New-Item -ItemType Directory -Force node | Out-Null
           Copy-Item (Get-Command node).Source node/node.exe
       - uses: dtolnay/rust-toolchain@stable
