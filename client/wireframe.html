@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EasyHarness 客户端线框</title>
+<style>
+:root{--bg:#eef2f7;--win:#fff;--line:#dfe6ef;--text:#1a2330;--muted:#6b7a90;--accent:#2f6bff;--ok:#12a06b;--warn:#c2410c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:22px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.win{background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(15,30,60,.06)}
+.bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);background:#f7f9fc}
+.dot{width:10px;height:10px;border-radius:50%;background:#e2e8f0}.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.title{margin-left:8px;font-size:12px;color:var(--muted)}
+.body{padding:18px;min-height:300px}
+.tiny{font-size:12px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:#f7f9fc}
+.row{display:flex;gap:10px;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfdff}
+.card h3{margin:0 0 4px;font-size:14px}.card p{margin:0;font-size:12px;color:var(--muted)}
+label{font-size:12px;color:var(--muted);display:block;margin:10px 0 4px}
+input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;color:var(--text)}
+.steps{display:flex;gap:8px;margin-bottom:14px}.step{flex:1;font-size:11px;color:var(--muted);border-top:3px solid var(--line);padding-top:6px}
+.step.on{color:var(--accent);border-color:var(--accent)}.step.done{color:var(--ok);border-color:var(--ok)}
+.prog{display:flex;flex-direction:column;gap:8px}.pitem{display:flex;gap:8px;align-items:center;font-size:12px}
+.tick{width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #cfe0ff;border-top-color:var(--accent)}
+.qr{width:110px;height:110px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px;background:#fff}
+.qr i{background:#1a2330;border-radius:1px}.qr i.w{background:#fff}
+.modal{border:1px solid #f2c9a8;background:#fff8f2;border-radius:10px;padding:12px;margin-top:10px}
+.modal h4{margin:0 0 6px;font-size:13px;color:var(--warn)}
+.log{background:#0f1522;color:#c8d4e6;border-radius:8px;padding:10px;font:11px/1.6 ui-monospace,Consolas,monospace;max-height:86px;overflow:hidden}
+</style></head><body><div class="page">
+<h1>EasyHarness 客户端 · 5 屏线框</h1><p class="sub">用于确认信息架构，不是最终视觉稿。可在浏览器直接打开。</p>
+<div class="grid">
+
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">EasyHarness — 首页</span></div><div class="body">
+<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px"><strong>Easy<span style="color:var(--accent)">Harness</span></strong><span class="tiny">v0.1.0</span></div>
+<div class="col">
+<div class="card"><h3>本地模式</h3><p>在这台电脑上直接运行 Harness，离线可用。</p></div>
+<div class="card" style="border-color:#bcd0ff;background:#f5f8ff"><h3>连接已有云</h3><p>扫码或输入地址，接入已经部署好的云。</p></div>
+<div class="card"><h3>部署新云</h3><p>输入服务器信息，自动装好 DSH 与 HTTPS。</p></div>
+</div>
+<div style="margin-top:14px" class="tiny">最近：ashloom-cloud · 2 分钟前在线</div>
+</div></div>
+
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">EasyHarness — 部署向导</span></div><div class="body">
+<div class="steps"><div class="step on">1 服务器</div><div class="step">2 预检</div><div class="step">3 模型</div><div class="step">4 域名</div></div>
+<label>服务器 IP</label><input value="47.120.x.x">
+<label>root 密码 / 密钥</label><input value="••••••••••••">
+<label>大模型 API Key（可跳过）</label><input value="sk-••••••••">
+<label>域名（可跳过，默认 sslip.io）</label><input placeholder="ai.example.com">
+<div class="row" style="margin-top:16px;justify-content:flex-end"><span class="btn ghost">取消</span><span class="btn primary">开始部署</span></div>
+<div class="tiny" style="margin-top:12px">仅支持 Ubuntu 22.04 / 24.04；凭据只保存在本机。</div>
+</div></div>
+
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">EasyHarness — 部署进度</span></div><div class="body">
+<div class="prog">
+<div class="pitem"><span class="tick">✓</span>连接服务器</div>
+<div class="pitem"><span class="tick">✓</span>系统预检通过（Ubuntu 24.04）</div>
+<div class="pitem"><span class="tick">✓</span>安装 Docker</div>
+<div class="pitem"><span class="spin"></span>拉取 EasyHarness 镜像…</div>
+<div class="pitem"><span class="spin" style="border-color:#e5e7eb;border-top-color:#e5e7eb"></span>配置 Caddy 与证书</div>
+<div class="pitem"><span class="spin" style="border-color:#e5e7eb;border-top-color:#e5e7eb"></span>健康检查</div>
+</div>
+<div class="log" style="margin-top:14px">[12:01:03] connecting 47.120.x.x:22 ... ok<br>[12:01:18] docker installed<br>[12:02:40] pulling image ... 68%</div>
+<div class="tiny" style="margin-top:10px">失败会自动回滚，并可一键导出日志。</div>
+</div></div>
+
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">EasyHarness — 完成</span></div><div class="body">
+<div style="text-align:center;margin-bottom:12px"><div style="width:44px;height:44px;border-radius:50%;background:#e7f8f0;color:var(--ok);display:inline-flex;align-items:center;justify-content:center;font-size:22px">✓</div><h3 style="margin:8px 0 2px">部署完成</h3><div class="tiny">现在可以在任何设备打开</div></div>
+<div class="qr" style="margin:0 auto 12px"><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="card"><div class="tiny">地址</div><strong>https://47-120-x-x.sslip.io</strong><div class="tiny" style="margin-top:6px">账号 admin · 密码已复制</div></div>
+<div class="row" style="margin-top:12px"><span class="btn primary">打开我的云</span><span class="btn">复制配对码</span><span class="btn ghost">完成</span></div>
+</div></div>
+
+<div class="win"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">EasyHarness — 连接器权限</span></div><div class="body">
+<div class="tiny" style="margin-bottom:10px">云上的 Agent 只能访问你明确授权的目录；高危操作会弹窗。</div>
+<div class="card"><h3>D:\客户资料 <span class="tiny">只读</span></h3><p>允许读取，不允许修改 · 已授权 3 天</p></div>
+<div class="card"><h3>D:\项目 <span class="tiny">读写</span></h3><p>允许读写 · 每次写入需确认</p></div>
+<div class="card"><h3>命令行</h3><p>关闭（推荐）</p></div>
+<div class="modal"><h4>云上请求：读取 D:\客户资料\合同.pdf</h4><div class="tiny">来源：会话 8f2c · 2026-12-03 12:04</div><div class="row" style="margin-top:8px"><span class="btn primary">允许一次</span><span class="btn">允许 10 分钟</span><span class="btn ghost">拒绝</span></div></div>
+<div class="tiny" style="margin-top:10px">审计日志：本地与云端各一份 · 可一键断开</div>
+</div></div>
+
+</div></div></body></html>
