@@ -45,4 +45,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: EasyHarness-win64
-          path: EasyHarness-win64.zip
+          path: dist/EasyHarness
+          if-no-files-found: error
