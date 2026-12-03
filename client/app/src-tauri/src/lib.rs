@@ -17,15 +17,37 @@ fn extract_zip(zip_path: &Path, dest: &Path) -> Result<(), String> {
     Ok(())
 }
 
+fn runtime_complete(dir: &Path) -> bool {
+    dir.join("launcher.mjs").exists()
+        && dir
+            .join("node")
+            .join(if cfg!(windows) { "node.exe" } else { "node" })
+            .exists()
+        && dir
+            .join("node_modules")
+            .join("@deepseek-ai")
+            .join("dsh")
+            .join("lib")
+            .join("bin.js")
+            .exists()
+}
+
 fn ensure_runtime_at(dir: &Path) -> Result<Option<PathBuf>, String> {
     let candidate = dir.join("runtime");
-    if candidate.join("launcher.mjs").exists() {
+    if runtime_complete(&candidate) {
         return Ok(Some(candidate));
     }
     let zip = dir.join("runtime.zip");
     if zip.exists() {
-        extract_zip(&zip, &candidate)?;
-        if candidate.join("launcher.mjs").exists() {
+        if candidate.exists() {
+            std::fs::remove_dir_all(&candidate)
+                .map_err(|e| format!("清理不完整运行时失败：{e}"))?;
+        }
+        let tmp = dir.join("runtime.extracting");
+        let _ = std::fs::remove_dir_all(&tmp);
+        extract_zip(&zip, &tmp)?;
+        std::fs::rename(&tmp, &candidate).map_err(|e| format!("启用运行时失败：{e}"))?;
+        if runtime_complete(&candidate) {
             return Ok(Some(candidate));
         }
     }
