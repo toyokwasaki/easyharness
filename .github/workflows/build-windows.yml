@@ -38,7 +38,9 @@ jobs:
           $heavy = @(
             "node_modules/@deepseek-ai/libreoffice-kit-wasm",
             "node_modules/@deepseek-ai/libreoffice-kit-win32-x64",
-            "node_modules/@deepseek-ai/dsh/docs"
+            "node_modules/@deepseek-ai/dsh/docs",
+            "node_modules/sherpa-onnx-win-x64",
+            "node_modules/@img"
           )
           foreach ($p in $heavy) {
             Remove-Item -Recurse -Force (Join-Path $rt $p) -ErrorAction SilentlyContinue
