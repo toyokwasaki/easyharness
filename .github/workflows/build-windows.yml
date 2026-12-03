@@ -30,13 +30,12 @@ jobs:
           Copy-Item ../../bootstrap/install.sh ./install.sh
           New-Item -ItemType Directory -Force node | Out-Null
           Copy-Item (Get-Command node).Source node/node.exe
-      - name: Stage runtime for installer
+      - name: Create runtime archive
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force client/app/src-tauri/runtime | Out-Null
-          robocopy client/runtime client/app/src-tauri/runtime /E /NFL /NDL /NJH /NJS /NP | Out-Null
-          if ($LASTEXITCODE -ge 8) { throw "robocopy failed: $LASTEXITCODE" }
-          exit 0
+          Remove-Item -Recurse -Force client/app/src-tauri/runtime -ErrorAction SilentlyContinue
+          Compress-Archive -Path client/runtime/* -DestinationPath client/app/src-tauri/runtime.zip -Force
+          Get-Item client/app/src-tauri/runtime.zip | Select-Object Name, Length
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Tauri CLI
         run: npm install -g @tauri-apps/cli@^2

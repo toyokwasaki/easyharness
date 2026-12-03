@@ -11,6 +11,8 @@ build/
 .secrets/
 .gh-config/
 client/runtime/install.sh
+client/app/src-tauri/runtime.zip
+client/app/src-tauri/runtime/
 client/runtime/package-lock.json
 .env
 .env.*

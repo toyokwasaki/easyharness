@@ -1,5 +1,6 @@
+use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 
@@ -7,21 +8,43 @@ use tauri::{Emitter, Manager, State, WebviewUrl, WebviewWindowBuilder};
 
 struct RuntimeState(Mutex<Option<Child>>);
 
+fn extract_zip(zip_path: &Path, dest: &Path) -> Result<(), String> {
+    let file = File::open(zip_path).map_err(|e| format!("打开 runtime.zip 失败：{e}"))?;
+    let mut archive = zip::ZipArchive::new(file).map_err(|e| format!("读取 runtime.zip 失败：{e}"))?;
+    archive
+        .extract(dest)
+        .map_err(|e| format!("解压 runtime.zip 失败：{e}"))?;
+    Ok(())
+}
+
+fn ensure_runtime_at(dir: &Path) -> Result<Option<PathBuf>, String> {
+    let candidate = dir.join("runtime");
+    if candidate.join("launcher.mjs").exists() {
+        return Ok(Some(candidate));
+    }
+    let zip = dir.join("runtime.zip");
+    if zip.exists() {
+        extract_zip(&zip, &candidate)?;
+        if candidate.join("launcher.mjs").exists() {
+            return Ok(Some(candidate));
+        }
+    }
+    Ok(None)
+}
+
 fn runtime_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            let candidate = dir.join("runtime");
-            if candidate.join("launcher.mjs").exists() {
-                return Ok(candidate);
+            if let Some(found) = ensure_runtime_at(dir)? {
+                return Ok(found);
             }
         }
     }
     let resource = app.path().resource_dir().map_err(|e| e.to_string())?;
-    let candidate = resource.join("runtime");
-    if candidate.join("launcher.mjs").exists() {
-        return Ok(candidate);
+    if let Some(found) = ensure_runtime_at(&resource)? {
+        return Ok(found);
     }
-    Err("找不到 runtime 目录，请确认安装包完整".into())
+    Err("找不到 runtime 目录或 runtime.zip，请重新安装".into())
 }
 
 fn node_bin(dir: &PathBuf) -> PathBuf {
