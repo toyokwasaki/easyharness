@@ -21,6 +21,7 @@ RESET_PASSWORD=0
 INSTALL_DIR="${INSTALL_DIR:-/opt/easyharness}"
 LOG_FILE="${LOG_FILE:-/var/log/easyharness-install.log}"
 DSH_VERSION="${DSH_VERSION:-0.2.2-rc.5}"
+NPM_REGISTRY="${NPM_REGISTRY:-https://registry.npmmirror.com}"
 MIN_DISK_GB=8
 
 mkdir -p "$(dirname "$LOG_FILE")" 2>/dev/null || true
@@ -138,13 +139,15 @@ cat > "$ENV_FILE" <<EOF
 DOMAIN=$DOMAIN
 PASSWORD=$PASSWORD
 DSH_VERSION=$DSH_VERSION
+NPM_REGISTRY=$NPM_REGISTRY
 EOF
 chmod 600 "$ENV_FILE"
 
 cat > "$INSTALL_DIR/dsh/Dockerfile" <<EOF
 FROM node:22-bookworm
 ARG DSH_VERSION=$DSH_VERSION
-RUN npm install -g @deepseek-ai/dsh@${DSH_VERSION} && npm cache clean --force
+ARG NPM_REGISTRY=$NPM_REGISTRY
+RUN npm config set registry \$NPM_REGISTRY && npm install -g @deepseek-ai/dsh@\$DSH_VERSION && npm cache clean --force
 WORKDIR /workspace
 EXPOSE 3080
 EOF
@@ -156,6 +159,7 @@ services:
       context: ./dsh
       args:
         DSH_VERSION: ${DSH_VERSION}
+        NPM_REGISTRY: ${NPM_REGISTRY}
     image: easyharness-dsh:local
     restart: unless-stopped
     environment:
