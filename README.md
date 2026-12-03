@@ -1,6 +1,6 @@
 # EasyHarness · 轻松上云 Harness
 
-[官网](https://toyokwasaki.github.io/easyharness/) · [构建产物](https://github.com/toyokwasaki/easyharness/actions) · [架构](docs/ARCHITECTURE.md)
+[官网](https://toyokwasaki.github.io/easyharness/) · [下载 Windows 版](https://github.com/toyokwasaki/easyharness/releases/latest/download/EasyHarness-win64.zip) · [架构](docs/ARCHITECTURE.md)
 
 > 轻松上云，随处可用。一个 Windows 客户端：既能把 DeepSeek Harness 一键装到自己的云服务器，也能直接在本机运行。下载即用，随时切换。
 
