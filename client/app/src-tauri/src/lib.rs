@@ -246,11 +246,40 @@ fn deploy_blocking(
 #[tauri::command]
 fn open_harness(app: tauri::AppHandle, url: String) -> Result<(), String> {
     let parsed = tauri::Url::parse(&url).map_err(|e| e.to_string())?;
-    WebviewWindowBuilder::new(&app, "harness", WebviewUrl::External(parsed))
+
+    if let Some(window) = app.get_webview_window("harness") {
+        let _ = window.navigate(parsed);
+        let _ = window.show();
+        let _ = window.set_focus();
+        if let Some(main) = app.get_webview_window("main") {
+            let _ = main.hide();
+        }
+        return Ok(());
+    }
+
+    let window = WebviewWindowBuilder::new(&app, "harness", WebviewUrl::External(parsed))
         .title("EasyHarness")
         .inner_size(1280.0, 860.0)
+        .min_inner_size(900.0, 600.0)
+        .center()
+        .focused(true)
         .build()
         .map_err(|e| e.to_string())?;
+
+    if let Some(main) = app.get_webview_window("main") {
+        let _ = main.hide();
+    }
+
+    let app_for_close = app.clone();
+    window.on_window_event(move |event| {
+        if matches!(event, tauri::WindowEvent::CloseRequested { .. }) {
+            if let Some(main) = app_for_close.get_webview_window("main") {
+                let _ = main.show();
+                let _ = main.set_focus();
+            }
+        }
+    });
+
     Ok(())
 }
 
