@@ -8,6 +8,9 @@ on:
       - ".github/workflows/build-windows.yml"
     tags:
       - "v*"
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
@@ -24,11 +27,6 @@ jobs:
           npm install --omit=dev @deepseek-ai/dsh@0.2.2-rc.5
           New-Item -ItemType Directory -Force node | Out-Null
           Copy-Item (Get-Command node).Source node/node.exe
-      - name: Copy runtime into app
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force client/app/src-tauri/runtime | Out-Null
-          Copy-Item client/runtime/* client/app/src-tauri/runtime -Recurse -Force
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Tauri CLI
         run: npm install -g @tauri-apps/cli@^2
