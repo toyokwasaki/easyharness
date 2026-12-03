@@ -74,7 +74,13 @@ fn node_bin(dir: &PathBuf) -> PathBuf {
 }
 
 #[tauri::command]
-fn check_runtime(app: tauri::AppHandle) -> Result<String, String> {
+async fn check_runtime(app: tauri::AppHandle) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || check_runtime_blocking(app))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+fn check_runtime_blocking(app: tauri::AppHandle) -> Result<String, String> {
     let dir = runtime_dir(&app)?;
     let node = node_bin(&dir);
     let launcher = dir.join("launcher.mjs");
@@ -89,8 +95,25 @@ fn check_runtime(app: tauri::AppHandle) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn start_local(app: tauri::AppHandle, state: State<RuntimeState>, portable: bool) -> Result<String, String> {
-    let dir = runtime_dir(&app)?;
+async fn start_local(
+    app: tauri::AppHandle,
+    portable: bool,
+) -> Result<String, String> {
+    let app2 = app.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let state = app2.state::<RuntimeState>();
+        start_local_blocking(&app2, &state, portable)
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
+fn start_local_blocking(
+    app: &tauri::AppHandle,
+    state: &RuntimeState,
+    portable: bool,
+) -> Result<String, String> {
+    let dir = runtime_dir(app)?;
     let node = node_bin(&dir);
     let launcher = dir.join("launcher.mjs");
     if !node.exists() {
