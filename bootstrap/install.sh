@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Harness Cloud bootstrap v0
+# EasyHarness bootstrap v0
 # 目标系统：Ubuntu 22.04 / 24.04
 # 用法：sudo bash install.sh [--domain example.com] [--dry-run]
 # 注意：v0 为骨架，尚未在雨云实机验证。
@@ -8,8 +8,8 @@ set -euo pipefail
 
 DOMAIN=""
 DRY_RUN=0
-HARNESS_IMAGE="${HARNESS_IMAGE:-ghcr.io/CHANGE_ME/harness-cloud-dsh:latest}"
-INSTALL_DIR="/opt/harness-cloud"
+HARNESS_IMAGE="${HARNESS_IMAGE:-ghcr.io/CHANGE_ME/easyharness-dsh:latest}"
+INSTALL_DIR="/opt/easyharness"
 
 log()  { printf '\033[1;34m[harness]\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m[warn]\033[0m %s\n' "$*"; }

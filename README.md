@@ -1,8 +1,8 @@
-# Harness Cloud（暂定名）
+# EasyHarness（暂定名）
 
 > 一个 Windows 客户端：把 DeepSeek Harness 装到你自己的云服务器上，连接本地文件和域名，任何设备打开浏览器就能继续用。
 
-**状态：v0 骨架，尚未发布可用版本。** 项目名可改，仓库 slug 暂定 `harness-cloud`。
+**状态：v0 骨架，尚未发布可用版本。** 项目名可改，仓库 slug 暂定 `easyharness`。
 
 ## 它解决什么问题
 
