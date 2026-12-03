@@ -9,6 +9,17 @@
     <button class="card" id="deploy"><b>部署新云</b><span>输入服务器信息，自动装好 DSH 与 HTTPS。</span></button>
   </div>
   <div class="row"><button class="ghost" id="check">检查运行时</button><button class="ghost" id="stop">停止本机运行时</button></div>
+
+  <form id="deployForm" class="panel" hidden>
+    <h2>部署到云服务器</h2>
+    <p class="sub">Ubuntu 22.04 / 24.04，80 和 443 端口可用。密码只用于本次部署，不会保存。</p>
+    <label>服务器 IP<input id="ip" placeholder="47.120.x.x" required></label>
+    <label>root 密码<input id="pwd" type="password" required></label>
+    <label>域名（可选）<input id="domain" placeholder="留空则用 &lt;ip&gt;.sslip.io"></label>
+    <div class="row"><button type="submit" class="primary">开始部署</button><button type="button" class="ghost" id="cancel">取消</button></div>
+    <pre id="deployLog">等待开始。</pre>
+  </form>
+
   <pre id="log">就绪。</pre>
 </main>
 <script src="main.js"></script>

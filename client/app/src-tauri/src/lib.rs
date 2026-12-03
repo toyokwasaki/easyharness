@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 
-use tauri::{Manager, State, WebviewUrl, WebviewWindowBuilder};
+use tauri::{Emitter, Manager, State, WebviewUrl, WebviewWindowBuilder};
 
 struct RuntimeState(Mutex<Option<Child>>);
 
@@ -92,6 +92,90 @@ fn stop_local(state: State<RuntimeState>) -> Result<(), String> {
 }
 
 #[tauri::command]
+async fn deploy_cloud(
+    app: tauri::AppHandle,
+    host: String,
+    password: String,
+    domain: Option<String>,
+) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || deploy_blocking(app, host, password, domain))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+fn deploy_blocking(
+    app: tauri::AppHandle,
+    host: String,
+    password: String,
+    domain: Option<String>,
+) -> Result<String, String> {
+    let dir = runtime_dir(&app)?;
+    let node = node_bin(&dir);
+    let deploy = dir.join("deploy.mjs");
+    if !deploy.exists() {
+        return Err("找不到 deploy.mjs，请确认安装包完整".into());
+    }
+    if host.trim().is_empty() {
+        return Err("请填写服务器 IP".into());
+    }
+    if password.is_empty() {
+        return Err("请填写 root 密码".into());
+    }
+
+    let mut cmd = Command::new(node);
+    cmd.arg(deploy)
+        .arg("--host")
+        .arg(host.trim())
+        .env("EH_SSH_PASSWORD", password);
+    if let Some(domain) = domain {
+        let domain = domain.trim();
+        if !domain.is_empty() {
+            cmd.arg("--domain").arg(domain);
+        }
+    }
+    cmd.stdout(Stdio::piped()).stderr(Stdio::null());
+
+    let mut child = cmd.spawn().map_err(|e| format!("启动部署进程失败：{e}"))?;
+    let stdout = child.stdout.take().ok_or("无法读取部署输出")?;
+    let mut url = String::new();
+
+    for line in BufReader::new(stdout).lines() {
+        let line = line.map_err(|e| e.to_string())?;
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(&line) else {
+            let _ = app.emit("deploy-log", line);
+            continue;
+        };
+        match value["type"].as_str() {
+            Some("log") => {
+                if let Some(text) = value["line"].as_str() {
+                    let _ = app.emit("deploy-log", text);
+                }
+            }
+            Some("error") => {
+                if let Some(text) = value["message"].as_str() {
+                    let _ = app.emit("deploy-log", text);
+                }
+            }
+            Some("url") => {
+                if let Some(text) = value["url"].as_str() {
+                    url = text.to_string();
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let status = child.wait().map_err(|e| e.to_string())?;
+    if status.success() && !url.is_empty() {
+        Ok(url)
+    } else if !url.is_empty() {
+        Err(format!("部署未完成，但拿到地址：{url}"))
+    } else {
+        Err("部署失败，请查看日志".into())
+    }
+}
+
+#[tauri::command]
 fn open_harness(app: tauri::AppHandle, url: String) -> Result<(), String> {
     let parsed = tauri::Url::parse(&url).map_err(|e| e.to_string())?;
     WebviewWindowBuilder::new(&app, "harness", WebviewUrl::External(parsed))
@@ -109,7 +193,8 @@ pub fn run() {
             check_runtime,
             start_local,
             stop_local,
-            open_harness
+            open_harness,
+            deploy_cloud
         ])
         .run(tauri::generate_context!())
         .expect("EasyHarness 启动失败");

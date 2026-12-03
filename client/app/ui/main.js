@@ -24,8 +24,35 @@ document.getElementById("remote").addEventListener("click", async () => {
   await invoke("open_harness", { url });
 });
 
+const deployForm = document.getElementById("deployForm");
+const deployLog = document.getElementById("deployLog");
+const appendDeploy = (line) => { deployLog.textContent += "\n" + line; deployLog.scrollTop = deployLog.scrollHeight; };
+
 document.getElementById("deploy").addEventListener("click", () => {
-  log("部署向导将在 v0.2 接入：输入 IP + root 密码 → 自动部署。\n现在可以先用命令行：sudo bash bootstrap/install.sh");
+  deployForm.hidden = false;
+  deployLog.textContent = "等待开始。";
+});
+document.getElementById("cancel").addEventListener("click", () => { deployForm.hidden = true; });
+
+if (window.__TAURI__?.event) {
+  window.__TAURI__.event.listen("deploy-log", (event) => appendDeploy(String(event.payload)));
+}
+
+deployForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!(await ensureTauri())) return;
+  const host = document.getElementById("ip").value.trim();
+  const password = document.getElementById("pwd").value;
+  const domain = document.getElementById("domain").value.trim();
+  if (!host || !password) { appendDeploy("请填写 IP 和密码"); return; }
+  appendDeploy("开始部署，约 3–5 分钟…");
+  try {
+    const url = await invoke("deploy_cloud", { host, password, domain });
+    appendDeploy("部署完成：" + url);
+    await invoke("open_harness", { url });
+  } catch (e) {
+    appendDeploy("部署失败：" + e);
+  }
 });
 
 document.getElementById("check").addEventListener("click", async () => {
