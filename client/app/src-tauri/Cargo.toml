@@ -1,6 +1,6 @@
 [package]
 name = "easyharness"
-version = "0.2.3"
+version = "0.2.4"
 description = "EasyHarness desktop client"
 edition = "2021"
 

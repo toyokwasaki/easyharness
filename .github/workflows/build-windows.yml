@@ -26,7 +26,7 @@ jobs:
         shell: pwsh
         run: |
           cd client/runtime
-          npm install --omit=dev --omit=optional
+          npm install --omit=dev
           Copy-Item ../../bootstrap/install.sh ./install.sh
           New-Item -ItemType Directory -Force node | Out-Null
           Copy-Item (Get-Command node).Source node/node.exe
@@ -38,13 +38,7 @@ jobs:
           $heavy = @(
             "node_modules/@deepseek-ai/libreoffice-kit-wasm",
             "node_modules/@deepseek-ai/libreoffice-kit-win32-x64",
-            "node_modules/@deepseek-ai/dsh/docs",
-            "node_modules/sherpa-onnx-win-x64",
-            "node_modules/@img",
-            "node_modules/@aws-sdk",
-            "node_modules/@smithy",
-            "node_modules/@google",
-            "node_modules/@anthropic-ai"
+            "node_modules/@deepseek-ai/dsh/docs"
           )
           foreach ($p in $heavy) {
             Remove-Item -Recurse -Force (Join-Path $rt $p) -ErrorAction SilentlyContinue
