@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "EasyHarness",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "identifier": "xyz.navi1980.easyharness",
   "build": {
     "frontendDist": "../ui"
