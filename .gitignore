@@ -1,5 +1,8 @@
 # 依赖
 node_modules/
+src-tauri/runtime/
+src-tauri/target/
+src-tauri/gen/
 target/
 dist/
 build/

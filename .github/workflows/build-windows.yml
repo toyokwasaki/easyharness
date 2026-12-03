@@ -1,0 +1,50 @@
+name: build-windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - ".github/workflows/build-windows.yml"
+    tags:
+      - "v*"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Prepare runtime
+        shell: pwsh
+        run: |
+          cd client/runtime
+          npm init -y | Out-Null
+          npm install --omit=dev @deepseek-ai/dsh@0.2.2-rc.5
+          New-Item -ItemType Directory -Force node | Out-Null
+          Copy-Item (Get-Command node).Source node/node.exe
+      - name: Copy runtime into app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force client/app/src-tauri/runtime | Out-Null
+          Copy-Item client/runtime/* client/app/src-tauri/runtime -Recurse -Force
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+      - name: Build
+        shell: pwsh
+        run: |
+          cd client/app/src-tauri
+          tauri build --no-bundle
+      - name: Package green build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/EasyHarness | Out-Null
+          Copy-Item client/app/src-tauri/target/release/easyharness.exe dist/EasyHarness/
+          Copy-Item client/runtime dist/EasyHarness/runtime -Recurse -Force
+          Compress-Archive -Path dist/EasyHarness/* -DestinationPath EasyHarness-win64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EasyHarness-win64
+          path: EasyHarness-win64.zip

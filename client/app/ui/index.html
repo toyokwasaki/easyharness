@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EasyHarness</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="brand">Easy<span>Harness</span></div><div class="ver">v0.1.0</div></header>
+<main>
+  <h1>在哪里使用？</h1>
+  <p class="sub">本机立即使用，或部署到你自己的云服务器。界面同一套，随时切换。</p>
+  <div class="cards">
+    <button class="card" id="local"><b>本机使用</b><span>内置运行时，下载即用；绿色版免安装，数据随身。</span></button>
+    <button class="card" id="remote"><b>连接已有云</b><span>输入地址，接入已经部署好的 EasyHarness。</span></button>
+    <button class="card" id="deploy"><b>部署新云</b><span>输入服务器信息，自动装好 DSH 与 HTTPS。</span></button>
+  </div>
+  <div class="row"><button class="ghost" id="check">检查运行时</button><button class="ghost" id="stop">停止本机运行时</button></div>
+  <pre id="log">就绪。</pre>
+</main>
+<script src="main.js"></script>
+</body></html>
